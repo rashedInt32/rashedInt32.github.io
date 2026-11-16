@@ -180,28 +180,31 @@ export function renderWork(work: WorkHistory, profile: Profile, base: number, ti
     ...work.education.flatMap((e) => [h('p', { class: 'w-edu', text: e.degree }), h('p', { class: 'w-meta', text: `${e.school} · ${e.years}` })]),
   )
 
-  const earlier = block(
-    base + 1,
-    'earlier work',
-    'w-sec--earlier',
+  /** Linked rows: name, one line, and the bare host + path. */
+  const linkRows = (items: Array<{ name: string; line: string; url: string; stars?: number }>) =>
     h(
       'ul',
       { class: 'w-rows' },
-      ...work.earlier.map((p) =>
-        h(
+      ...items.map((p) => {
+        const line = p.stars ? `${p.line} · ${p.stars}★` : p.line
+        const starsAria = p.stars ? ` ${p.stars} stars.` : ''
+        return h(
           'li',
           null,
           h(
             'a',
-            { class: 'w-row', attrs: { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': `${p.name}, ${p.line} opens in a new tab` } },
+            { class: 'w-row', attrs: { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': `${p.name}, ${p.line}${starsAria} opens in a new tab` } },
             h('span', { class: 'w-row-name', text: p.name }),
-            h('span', { class: 'w-row-line', text: p.line }),
+            h('span', { class: 'w-row-line', text: line }),
             h('span', { class: 'w-row-host', text: `${p.url.replace(/^https?:\/\/(www\.)?/, '')} ↗` }),
           ),
-        ),
-      ),
-    ),
-  )
+        )
+      }),
+    )
+
+  const openSource = work.openSource.length ? block(base + 1, 'open source', 'w-sec--oss', linkRows(work.openSource)) : null
+
+  const earlier = block(base + 1, 'earlier work', 'w-sec--earlier', linkRows(work.earlier))
 
   const skills = block(
     base + 1,
@@ -226,5 +229,5 @@ export function renderWork(work: WorkHistory, profile: Profile, base: number, ti
     h('p', { class: 'w-meta w-place', text: profile.place }),
   )
 
-  return [header, jobs, education, earlier, skills, contact]
+  return [header, jobs, openSource, education, earlier, skills, contact].filter((el): el is HTMLElement => el !== null)
 }

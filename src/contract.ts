@@ -93,9 +93,20 @@ export interface ClientProject {
   url: string
 }
 
+/** Open-source work I maintain, linked to its repo. */
+export interface OpenSourceProject {
+  name: string
+  line: string
+  /** The GitHub repo. */
+  url: string
+  /** Stars as of the date noted in about.ts. */
+  stars?: number
+}
+
 export interface WorkHistory {
   jobs: Job[]
   education: Education[]
+  openSource: OpenSourceProject[]
   earlier: ClientProject[]
   /** Skills grouped the way the CV groups them. */
   skills: Array<{ group: string; items: string[] }>
