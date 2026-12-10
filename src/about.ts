@@ -32,14 +32,14 @@ export const work: WorkHistory = {
       to: 'present',
       points: [
         'ship features on one multi-tenant next.js platform with a headless cms. it serves careers sites for criteo, sap, regeneron, aristocrat and gulfstream.',
-        "built criteo's custom blocks on the shared platform: home hero, sticky card-stack values block, and a locations block with hover image swap and a mobile slider.",
+        "built criteo's custom blocks in next.js, tailwind css and motion: home hero, sticky card-stack values block, and a locations block with hover image swap and a mobile slider.",
         'extended the theming system with cms-driven tokens for header, navigation, buttons and cookie banners, so editors restyle each tenant without code changes.',
         'fixed accessibility across all tenants: context-aware focus rings, keyboard-reachable tabs and contrast issues in job search and site alerts.',
         'made the platform locale-aware: per-locale job labels and dates, hreflang urls on custom domains, and cache tags that keep japanese paths under the size limit.',
         'worked on ai features: the conversational job-search chat interface and the cv-to-job matcher, including cv parsing that survives llm gateway quirks.',
         'gated video embeds behind cookie consent for every provider (onetrust, usercentrics), and fixed a sitemap cache that never invalidated on publish.',
       ],
-      stack: ['Next.js', 'React', 'TypeScript', 'next-intl', 'Zustand', 'Tailwind', 'shadcn/ui', 'Storybook', 'Umbraco'],
+      stack: ['Next.js', 'React', 'TypeScript', 'next-intl', 'Zustand', 'Tailwind CSS', 'Motion', 'shadcn/ui', 'Storybook', 'Umbraco'],
       highlights: [{ value: '212', label: 'merged prs since apr 2026' }],
     },
     {
@@ -53,7 +53,7 @@ export const work: WorkHistory = {
         'split a legacy codebase into feature modules so the team could work in parallel.',
         'wrote the rest layer between the new frontend and the existing backend services.',
       ],
-      stack: ['React', 'Vite', 'Inertia.js', 'shadcn/ui', 'Node.js'],
+      stack: ['React', 'TypeScript', 'Vite', 'Inertia.js', 'shadcn/ui', 'Node.js'],
       highlights: [{ value: '~25', label: 'screens migrated to react' }],
     },
     {
@@ -67,7 +67,7 @@ export const work: WorkHistory = {
         'handled live menu updates and the ordering flow, including the state model for cart and order status.',
         'worked directly with the founder and designer on scope.',
       ],
-      stack: ['React', 'Next.js', 'shadcn/ui', 'InstantDB'],
+      stack: ['React', 'Next.js', 'TypeScript', 'shadcn/ui', 'InstantDB'],
       highlights: [{ value: '12 wk', label: 'mvp to shipped' }],
     },
     {
@@ -90,13 +90,13 @@ export const work: WorkHistory = {
         },
         {
           title: 'adeva, internal',
-          points: ['moved the company marketing site off laravel onto next.js with ssr. organic traffic changed by 70% over 3 months.'],
+          points: ['moved the company marketing site off laravel onto next.js with ssr. organic traffic grew 80% over 3 months.'],
         },
       ],
       stack: ['React', 'Vue.js', 'Next.js', 'TypeScript', 'Redux Toolkit', 'React Query', 'MUI', 'eCharts', 'FullCalendar'],
       highlights: [
         { value: '6s → 2s', label: 'load time, ash datahub' },
-        { value: '70%', label: 'organic traffic change in 3 months' },
+        { value: '80%', label: 'organic traffic growth in 3 months' },
       ],
     },
     {
