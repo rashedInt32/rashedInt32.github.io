@@ -18,7 +18,8 @@ export const profile: Profile = {
     github: 'https://github.com/rashedInt32',
     linkedin: 'https://www.linkedin.com/in/rashed-parvez',
     email: 'parvez08eee@gmail.com',
-    cv: `${import.meta.env.BASE_URL}rashed-parvez-cv.pdf`,
+    // vite.config.ts imports this file too, where import.meta.env is not set.
+    cv: `${import.meta.env?.BASE_URL ?? '/'}rashed-parvez-cv.pdf`,
   },
 }
 

@@ -6,6 +6,10 @@ import { profile, work } from './about'
 import { projects } from './projects'
 import { createUI } from './ui'
 
+// index.html carries the site as plain HTML for crawlers (src/raw.ts). It is
+// hidden already; the app draws its own, so drop the copy.
+document.getElementById('raw')?.remove()
+
 const params = new URLSearchParams(location.search)
 
 // ?noscene runs the overlay against a stub, so the UI can be worked on
